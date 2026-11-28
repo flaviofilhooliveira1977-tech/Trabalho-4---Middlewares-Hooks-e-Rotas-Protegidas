@@ -126,3 +126,28 @@ As senhas são armazenadas com hash usando Argon2.
 ## Banco de dados
 
 O schema atual contempla usuários, aulas, horários de aulas e conexões entre usuários. As definições estão em `src/database/schema.ts`, e as migrações geradas ficam na pasta `drizzle/`.
+
+---
+
+## Autenticação JWT e Rotas
+
+### Rotas Públicas
+* `POST /users` — Cadastro de novo usuário
+* `POST /sessions` — Autenticação e geração de token JWT
+
+### Rotas Protegidas (requerem JWT no cookie `token` ou no header `Authorization: Bearer <token>`)
+* `POST /classes` — Criação de uma nova aula associada ao usuário autenticado
+
+## Evidências de Teste
+
+### 1. Login com credenciais válidas (`POST /sessions` — 200 OK)
+![Login válido](./docs/01-login-valido.jpeg)
+
+### 2. Acesso à rota protegida com token válido (`POST /classes` — 201 Created)
+![Criar aula com token válido](./docs/02-classes-com-token.jpeg)
+
+### 3. Acesso à rota protegida sem token (`POST /classes` — 401 Unauthorized)
+![Criar aula sem token](./docs/03-classes-sem-token.jpeg)
+
+### 4. Acesso à rota protegida com token inválido (`POST /classes` — 401 Unauthorized)
+![Criar aula com token inválido](./docs/04-classes-token-invalido.jpeg)
